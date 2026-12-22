@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $(hostname) == archlinux ]] || exit 1
+status=0
+# Public dotfiles: never stage or commit local files automatically.
+(
+  cd "$HOME/dotfiles"
+  [[ $(git branch --show-current) == main ]] || exit 1
+  git fetch origin main
+  if [[ -n $(git status --porcelain) ]]; then
+    echo 'Dotfiles dirty: skipping automatic synchronization; review locally.'
+    exit 0
+  fi
+  git merge --ff-only origin/main
+  # Publication is explicit, not automatic, because this repository is public.
+) || status=1
+bash "$HOME/hermes-backup/scripts/hermes_desktop_backup.sh" || status=1
+exit "$status"
