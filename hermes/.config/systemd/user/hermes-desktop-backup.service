@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up desktop Hermes and sync reviewed dotfiles commits
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/.local/bin/hermes-sync
+TimeoutStartSec=10min
+Nice=10
