@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Hermes backup after login and daily
+
+[Timer]
+OnStartupSec=2min
+OnCalendar=daily
+Persistent=true
+AccuracySec=15s
+Unit=hermes-desktop-backup.service
+
+[Install]
+WantedBy=timers.target
